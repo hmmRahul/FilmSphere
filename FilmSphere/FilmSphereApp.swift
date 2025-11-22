@@ -6,12 +6,17 @@
 //
 
 import SwiftUI
+import SwiftData
 
+/// The main entry point of the FilmSphere app.
+/// Sets up the SwiftData model container and enforces dark mode.
 @main
 struct FilmSphereApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            DashboardView()
+                .modelContainer(for: FavoriteMovie.self)
+                .preferredColorScheme(.dark)
         }
     }
 }
